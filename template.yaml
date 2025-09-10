@@ -1,0 +1,605 @@
+Resources:
+  DemoVPC2409DB3F:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+      InstanceTenancy: default
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Name
+          Value: PostgreSQLDemoStack/DemoVPC
+        - Key: Project
+          Value: PostgreSQL-Demo
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/Resource
+  DemoVPCPublicSubnet1SubnetB6592B34:
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone:
+        Fn::Select:
+          - 0
+          - Fn::GetAZs: ""
+      CidrBlock: 10.0.0.0/24
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: aws-cdk:subnet-name
+          Value: Public
+        - Key: aws-cdk:subnet-type
+          Value: Public
+        - Key: Environment
+          Value: Demo
+        - Key: Name
+          Value: PostgreSQLDemoStack/DemoVPC/PublicSubnet1
+        - Key: Project
+          Value: PostgreSQL-Demo
+      VpcId:
+        Ref: DemoVPC2409DB3F
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PublicSubnet1/Subnet
+  DemoVPCPublicSubnet1RouteTable833A1DC8:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Name
+          Value: PostgreSQLDemoStack/DemoVPC/PublicSubnet1
+        - Key: Project
+          Value: PostgreSQL-Demo
+      VpcId:
+        Ref: DemoVPC2409DB3F
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PublicSubnet1/RouteTable
+  DemoVPCPublicSubnet1RouteTableAssociationC64BEC15:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId:
+        Ref: DemoVPCPublicSubnet1RouteTable833A1DC8
+      SubnetId:
+        Ref: DemoVPCPublicSubnet1SubnetB6592B34
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PublicSubnet1/RouteTableAssociation
+  DemoVPCPublicSubnet1DefaultRoute22933307:
+    Type: AWS::EC2::Route
+    Properties:
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId:
+        Ref: DemoVPCIGWD7695CC8
+      RouteTableId:
+        Ref: DemoVPCPublicSubnet1RouteTable833A1DC8
+    DependsOn:
+      - DemoVPCVPCGW5132360C
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PublicSubnet1/DefaultRoute
+  DemoVPCPublicSubnet2Subnet980625E0:
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone:
+        Fn::Select:
+          - 1
+          - Fn::GetAZs: ""
+      CidrBlock: 10.0.1.0/24
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: aws-cdk:subnet-name
+          Value: Public
+        - Key: aws-cdk:subnet-type
+          Value: Public
+        - Key: Environment
+          Value: Demo
+        - Key: Name
+          Value: PostgreSQLDemoStack/DemoVPC/PublicSubnet2
+        - Key: Project
+          Value: PostgreSQL-Demo
+      VpcId:
+        Ref: DemoVPC2409DB3F
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PublicSubnet2/Subnet
+  DemoVPCPublicSubnet2RouteTableA55BFCCD:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Name
+          Value: PostgreSQLDemoStack/DemoVPC/PublicSubnet2
+        - Key: Project
+          Value: PostgreSQL-Demo
+      VpcId:
+        Ref: DemoVPC2409DB3F
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PublicSubnet2/RouteTable
+  DemoVPCPublicSubnet2RouteTableAssociationE7A0B7A1:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId:
+        Ref: DemoVPCPublicSubnet2RouteTableA55BFCCD
+      SubnetId:
+        Ref: DemoVPCPublicSubnet2Subnet980625E0
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PublicSubnet2/RouteTableAssociation
+  DemoVPCPublicSubnet2DefaultRoute30D76A52:
+    Type: AWS::EC2::Route
+    Properties:
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId:
+        Ref: DemoVPCIGWD7695CC8
+      RouteTableId:
+        Ref: DemoVPCPublicSubnet2RouteTableA55BFCCD
+    DependsOn:
+      - DemoVPCVPCGW5132360C
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PublicSubnet2/DefaultRoute
+  DemoVPCPrivateSubnet1Subnet577398CC:
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone:
+        Fn::Select:
+          - 0
+          - Fn::GetAZs: ""
+      CidrBlock: 10.0.2.0/24
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: aws-cdk:subnet-name
+          Value: Private
+        - Key: aws-cdk:subnet-type
+          Value: Isolated
+        - Key: Environment
+          Value: Demo
+        - Key: Name
+          Value: PostgreSQLDemoStack/DemoVPC/PrivateSubnet1
+        - Key: Project
+          Value: PostgreSQL-Demo
+      VpcId:
+        Ref: DemoVPC2409DB3F
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PrivateSubnet1/Subnet
+  DemoVPCPrivateSubnet1RouteTable12D271CE:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Name
+          Value: PostgreSQLDemoStack/DemoVPC/PrivateSubnet1
+        - Key: Project
+          Value: PostgreSQL-Demo
+      VpcId:
+        Ref: DemoVPC2409DB3F
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PrivateSubnet1/RouteTable
+  DemoVPCPrivateSubnet1RouteTableAssociationFD4C440A:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId:
+        Ref: DemoVPCPrivateSubnet1RouteTable12D271CE
+      SubnetId:
+        Ref: DemoVPCPrivateSubnet1Subnet577398CC
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PrivateSubnet1/RouteTableAssociation
+  DemoVPCPrivateSubnet2SubnetBF71F3B1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone:
+        Fn::Select:
+          - 1
+          - Fn::GetAZs: ""
+      CidrBlock: 10.0.3.0/24
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: aws-cdk:subnet-name
+          Value: Private
+        - Key: aws-cdk:subnet-type
+          Value: Isolated
+        - Key: Environment
+          Value: Demo
+        - Key: Name
+          Value: PostgreSQLDemoStack/DemoVPC/PrivateSubnet2
+        - Key: Project
+          Value: PostgreSQL-Demo
+      VpcId:
+        Ref: DemoVPC2409DB3F
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PrivateSubnet2/Subnet
+  DemoVPCPrivateSubnet2RouteTable700990FB:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Name
+          Value: PostgreSQLDemoStack/DemoVPC/PrivateSubnet2
+        - Key: Project
+          Value: PostgreSQL-Demo
+      VpcId:
+        Ref: DemoVPC2409DB3F
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PrivateSubnet2/RouteTable
+  DemoVPCPrivateSubnet2RouteTableAssociationB6F32155:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId:
+        Ref: DemoVPCPrivateSubnet2RouteTable700990FB
+      SubnetId:
+        Ref: DemoVPCPrivateSubnet2SubnetBF71F3B1
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/PrivateSubnet2/RouteTableAssociation
+  DemoVPCIGWD7695CC8:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Name
+          Value: PostgreSQLDemoStack/DemoVPC
+        - Key: Project
+          Value: PostgreSQL-Demo
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/IGW
+  DemoVPCVPCGW5132360C:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      InternetGatewayId:
+        Ref: DemoVPCIGWD7695CC8
+      VpcId:
+        Ref: DemoVPC2409DB3F
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/VPCGW
+  DemoVPCRestrictDefaultSecurityGroupCustomResource0B5D523F:
+    Type: Custom::VpcRestrictDefaultSG
+    Properties:
+      ServiceToken:
+        Fn::GetAtt:
+          - CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E
+          - Arn
+      DefaultSecurityGroupId:
+        Fn::GetAtt:
+          - DemoVPC2409DB3F
+          - DefaultSecurityGroup
+      Account:
+        Ref: AWS::AccountId
+    UpdateReplacePolicy: Delete
+    DeletionPolicy: Delete
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/DemoVPC/RestrictDefaultSecurityGroupCustomResource/Default
+  CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Action: sts:AssumeRole
+            Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+      ManagedPolicyArns:
+        - Fn::Sub: arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: Inline
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - ec2:AuthorizeSecurityGroupIngress
+                  - ec2:AuthorizeSecurityGroupEgress
+                  - ec2:RevokeSecurityGroupIngress
+                  - ec2:RevokeSecurityGroupEgress
+                Resource:
+                  - Fn::Join:
+                      - ""
+                      - - "arn:aws:ec2:us-east-1:"
+                        - Ref: AWS::AccountId
+                        - :security-group/
+                        - Fn::GetAtt:
+                            - DemoVPC2409DB3F
+                            - DefaultSecurityGroup
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role
+  CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E:
+    Type: AWS::Lambda::Function
+    Properties:
+      Code:
+        S3Bucket:
+          Fn::Sub: cdk-hnb659fds-assets-${AWS::AccountId}-us-east-1
+        S3Key: 7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200.zip
+      Timeout: 900
+      MemorySize: 128
+      Handler: __entrypoint__.handler
+      Role:
+        Fn::GetAtt:
+          - CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0
+          - Arn
+      Runtime: nodejs22.x
+      Description: Lambda function for removing all inbound/outbound rules from the VPC default security group
+    DependsOn:
+      - CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler
+      aws:asset:path: asset.7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200
+      aws:asset:property: Code
+  PGAuditLogs8BBA8459:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/rds/postgresql/pgaudit
+      RetentionInDays: 7
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Project
+          Value: PostgreSQL-Demo
+    UpdateReplacePolicy: Retain
+    DeletionPolicy: Retain
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/PGAuditLogs/Resource
+  PGParameterGroup9A4D680E:
+    Type: AWS::RDS::DBParameterGroup
+    Properties:
+      Description: Parameter group for aurora-postgresql15
+      Family: aurora-postgresql15
+      Parameters:
+        shared_preload_libraries: pgaudit
+        pgaudit.log: all
+        log_statement: all
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Project
+          Value: PostgreSQL-Demo
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/PGParameterGroup/Resource
+  PostgreSQLClusterSubnets963FBD3D:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Subnets for PostgreSQLCluster database
+      SubnetIds:
+        - Ref: DemoVPCPrivateSubnet1Subnet577398CC
+        - Ref: DemoVPCPrivateSubnet2SubnetBF71F3B1
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Project
+          Value: PostgreSQL-Demo
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/PostgreSQLCluster/Subnets/Default
+  PostgreSQLClusterSecurityGroup36193858:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: RDS security group
+      SecurityGroupEgress:
+        - CidrIp: 0.0.0.0/0
+          Description: Allow all outbound traffic by default
+          IpProtocol: "-1"
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Project
+          Value: PostgreSQL-Demo
+      VpcId:
+        Ref: DemoVPC2409DB3F
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/PostgreSQLCluster/SecurityGroup/Resource
+  PostgreSQLDemoStackPostgreSQLClusterSecret0C9131B43fdaad7efa858a3daf9490cf0a702aeb:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Description:
+        Fn::Join:
+          - ""
+          - - "Generated by the CDK for stack: "
+            - Ref: AWS::StackName
+      GenerateSecretString:
+        ExcludeCharacters: " %+~`#$&*()|[]{}:;<>?!'/@\"\\"
+        GenerateStringKey: password
+        PasswordLength: 30
+        SecretStringTemplate: '{"username":"postgres"}'
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Project
+          Value: PostgreSQL-Demo
+    UpdateReplacePolicy: Delete
+    DeletionPolicy: Delete
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/PostgreSQLCluster/Secret/Resource
+  PostgreSQLClusterSecretAttachment9BA3646F:
+    Type: AWS::SecretsManager::SecretTargetAttachment
+    Properties:
+      SecretId:
+        Ref: PostgreSQLDemoStackPostgreSQLClusterSecret0C9131B43fdaad7efa858a3daf9490cf0a702aeb
+      TargetId:
+        Ref: PostgreSQLCluster85DB18B4
+      TargetType: AWS::RDS::DBCluster
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/PostgreSQLCluster/Secret/Attachment/Resource
+  PostgreSQLCluster85DB18B4:
+    Type: AWS::RDS::DBCluster
+    Properties:
+      CopyTagsToSnapshot: true
+      DBClusterParameterGroupName: default.aurora-postgresql15
+      DBSubnetGroupName:
+        Ref: PostgreSQLClusterSubnets963FBD3D
+      EnableCloudwatchLogsExports:
+        - postgresql
+      Engine: aurora-postgresql
+      EngineVersion: "15.4"
+      MasterUserPassword:
+        Fn::Join:
+          - ""
+          - - "{{resolve:secretsmanager:"
+            - Ref: PostgreSQLDemoStackPostgreSQLClusterSecret0C9131B43fdaad7efa858a3daf9490cf0a702aeb
+            - :SecretString:password::}}
+      MasterUsername: postgres
+      Port: 5432
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Project
+          Value: PostgreSQL-Demo
+      VpcSecurityGroupIds:
+        - Fn::GetAtt:
+            - PostgreSQLClusterSecurityGroup36193858
+            - GroupId
+    UpdateReplacePolicy: Snapshot
+    DeletionPolicy: Snapshot
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/PostgreSQLCluster/Resource
+  PostgreSQLClusterLogRetentionpostgresqlF6356E65:
+    Type: Custom::LogRetention
+    Properties:
+      ServiceToken:
+        Fn::GetAtt:
+          - LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A
+          - Arn
+      LogGroupName:
+        Fn::Join:
+          - ""
+          - - /aws/rds/cluster/
+            - Ref: PostgreSQLCluster85DB18B4
+            - /postgresql
+      RetentionInDays: 7
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/PostgreSQLCluster/LogRetentionpostgresql/Resource
+  PostgreSQLClusterInstance15F9B0E67:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBClusterIdentifier:
+        Ref: PostgreSQLCluster85DB18B4
+      DBInstanceClass: db.t3.medium
+      DBParameterGroupName:
+        Ref: PGParameterGroup9A4D680E
+      DBSubnetGroupName:
+        Ref: PostgreSQLClusterSubnets963FBD3D
+      Engine: aurora-postgresql
+      PubliclyAccessible: false
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Project
+          Value: PostgreSQL-Demo
+    DependsOn:
+      - DemoVPCPrivateSubnet1RouteTableAssociationFD4C440A
+      - DemoVPCPrivateSubnet2RouteTableAssociationB6F32155
+    UpdateReplacePolicy: Delete
+    DeletionPolicy: Delete
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/PostgreSQLCluster/Instance1
+  PostgreSQLClusterInstance2FE76F9C7:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBClusterIdentifier:
+        Ref: PostgreSQLCluster85DB18B4
+      DBInstanceClass: db.t3.medium
+      DBParameterGroupName:
+        Ref: PGParameterGroup9A4D680E
+      DBSubnetGroupName:
+        Ref: PostgreSQLClusterSubnets963FBD3D
+      Engine: aurora-postgresql
+      PubliclyAccessible: false
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Project
+          Value: PostgreSQL-Demo
+    DependsOn:
+      - DemoVPCPrivateSubnet1RouteTableAssociationFD4C440A
+      - DemoVPCPrivateSubnet2RouteTableAssociationB6F32155
+    UpdateReplacePolicy: Delete
+    DeletionPolicy: Delete
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/PostgreSQLCluster/Instance2
+  LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Action: sts:AssumeRole
+            Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+        Version: "2012-10-17"
+      ManagedPolicyArns:
+        - Fn::Join:
+            - ""
+            - - "arn:"
+              - Ref: AWS::Partition
+              - :iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Project
+          Value: PostgreSQL-Demo
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/Resource
+  LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyDocument:
+        Statement:
+          - Action:
+              - logs:DeleteRetentionPolicy
+              - logs:PutRetentionPolicy
+            Effect: Allow
+            Resource: "*"
+        Version: "2012-10-17"
+      PolicyName: LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB
+      Roles:
+        - Ref: LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/DefaultPolicy/Resource
+  LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A:
+    Type: AWS::Lambda::Function
+    Properties:
+      Handler: index.handler
+      Runtime: nodejs22.x
+      Timeout: 900
+      Code:
+        S3Bucket:
+          Fn::Sub: cdk-hnb659fds-assets-${AWS::AccountId}-us-east-1
+        S3Key: 2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d.zip
+      Role:
+        Fn::GetAtt:
+          - LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB
+          - Arn
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Project
+          Value: PostgreSQL-Demo
+    DependsOn:
+      - LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB
+      - LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/Resource
+      aws:asset:path: asset.2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d
+      aws:asset:is-bundled: false
+      aws:asset:property: Code
+  ClusterParams:
+    Type: AWS::RDS::DBClusterParameterGroup
+    Properties:
+      Description: PGAudit configuration
+      Family: aurora-postgresql15
+      Parameters:
+        shared_preload_libraries: pgaudit
+        pgaudit.log: all
+      Tags:
+        - Key: Environment
+          Value: Demo
+        - Key: Project
+          Value: PostgreSQL-Demo
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/ClusterParams
+  CDKMetadata:
+    Type: AWS::CDK::Metadata
+    Properties:
+      Analytics: v2:deflate64:H4sIAAAAAAAA/+1XUW/bNhD+LdPjwGhrOnRA3mRlK4x1i+F4eVgQFDR5VphQpEBSTjxB/31HUpQlN+36UGB52JOou+Pdd3cfj9J5fv7mbf7jd/TJnjH+eCbFNu+uHWWPBEUfO2DneXfTsNsuq+lz8bfNLrLvM5LZdqvAlVrtRNUa6oRW2QUaMcHN79Q+DmaK1jDbsTk0XrBqt1KwrCdfvWNptaQOeNbf9Xek3KmbVUmim+tgh8HpngpJt0IKd/hLq+Rn37AlH9Y+2kJqlsLVtIlOls2V+kBbxe6zC2daIJlo9u/KE3NqrajUEjUF5wasvVKlgSF9tPAJvQoUrwbI60ARKROJ4ldr3TrY0K2Eo/woK6zVTAQHozFZGbFHAn5zsu2otK+gvP/D+FYwAtWWyoFBorxHyjzRwzCwhrfC4YC9r0E5cg2sNQj2vdFtg6ziYJkRzegtYJ/4ndn3ROrK5t0HXaX9clj+cRyjBhxGCg5/jk6SPcHFOml7Yjj6WlGDWxF88giqEr6QaTXMY+85Cm7A2OC9y3atlOPrUN0HbaainmTNLMSvtBbyMPM4E3HY0Va6Py3WMyU1dWLH5m+F4hu9VNZRxdDwFuXDZXG5mOdFLqmjW2qhlK1F4ZfztEJVEjyCtXah00XTIGPopE3/WS38Pdk02uDdiO30qFNFMmaA++YimQdTMRRnZXRjPcokmGSbCBdWcdwF089cx6c5jMGlbvkTdeweYdlfnj3EBGOuW08IeoRoE+sjhH8/IF+N10Ct91SuNLbwMDlbl4tJqJEheOJMGPigmDmEwL9BaogNytlhC8RYQ4V2R2q2Jx073faSb3hmsuVQ3mN52Uj0GIIyuFIrHEVP2vASBwIYQdFSVb5u8ap8CcqQ58D6+JIOzEw1Py49iYhtTRWtwORdHEUoIvGxoaYCdxxsWK+4ZQDtgn4+yF7YhoHefsS0MFRe+Ae+54uWPYJbYC9u74igdd6ttQR/BVvb1sAXB9/uxgjFRENlwZhuVQocbfyGgk2uiixmwgMJhC9a+MI9yg6FSfM8XCwcR8sqhUjUue0GbUhgqSQe2FEXps8XlXfx6wI/QqLcS8cNG+01n/j5VMw5fq878OWzA6TgOPrse7IGq1vDIGwhJfZX1ycyhDEITvQ4KPaCg/HVJ6EjGAznUtUTpTnkD/aH/flP+Tv8hXiwQpwZrLyoIV/H5z/FWuIHXwwAAA==
+    Metadata:
+      aws:cdk:path: PostgreSQLDemoStack/CDKMetadata/Default
+Parameters:
+  BootstrapVersion:
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: /cdk-bootstrap/hnb659fds/version
+    Description: Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]
+
