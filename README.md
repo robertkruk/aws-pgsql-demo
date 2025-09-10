@@ -177,6 +177,14 @@ The project creates:
   <em>Watch the demo: Engineers see masked PII data while admins access real data</em>
 </div>
 
+### 📊 Audit Trail
+
+<div align="center">
+  <img src="docs/logs-demo.gif" alt="Database Audit Logs" width="800">
+  <br>
+  <em>Complete audit trail: Who accessed what data and when</em>
+</div>
+
 ## Architecture
 
 ```mermaid
